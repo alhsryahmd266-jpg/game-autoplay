@@ -1,10 +1,7 @@
 package com.omega.autoplay
 
 /**
- * تسجيل فريم (Tasjeel Frame) — a self-contained, standalone recorder tool.
- * It is independent from BotService/Brain/Controller: it only reads shared, generic
- * utilities (ScreenCapture, Frame, TfliteEngine, AppLog, Prefs, Util) and never
- * modifies them. Nothing here touches gameplay logic.
+ * تسجيل فريم (Tasjeel Frame) — a recorder-only tool that works over any app.
  *
  * Flow: start/stop any number of short clips (frames pile up in a staging folder) ->
  * "Convert" runs the bundled generic detector (person/car/airplane) over every staged
@@ -47,7 +44,7 @@ object PrelabelClasses {
     val COCO_TO_OUT: Map<Int, Int> = MAP.mapIndexed { out, (coco, _) -> coco to out }.toMap()
 }
 
-/** Loads the small bundled generic detector (coco_prelabel.tflite) once; independent of ModelStore/Prefs. */
+/** Loads the small bundled generic detector (coco_prelabel.tflite) once. */
 object Prelabel {
     @Volatile private var engine: TfliteEngine? = null
 
@@ -169,7 +166,7 @@ class Recorder(private val ctx: Context) {
             if (touches.isNotEmpty()) drawTouches(bmp, touches)
             val name = "f_${now}_${(0..999).random()}.jpg"
             val file = File(RecorderPaths.images(ctx), name)
-            file.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+            file.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, Prefs.recJpegQuality, it) }
             bmp.recycle()
             try {
                 File(RecorderPaths.stage(ctx), "frames.jsonl").appendText(

@@ -1,4 +1,3 @@
 <resources>
-    <string name="app_name">AutoPlay Ω</string>
-    <string name="a11y_desc">يسمح للتطبيق بلمس شاشة لعبتك (حركة، تصويب، نار) وبمعرفة أي تطبيق في المقدمة عشان ما يتحركش إلا جوه لعبتك. لا يقرأ محتوى الشاشة ولا يرسل أي بيانات.</string>
+    <string name="app_name">تسجيل فريم</string>
 </resources>

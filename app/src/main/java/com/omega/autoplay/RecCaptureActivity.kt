@@ -1,6 +1,6 @@
 package com.omega.autoplay
 
-/** Invisible activity that asks for screen-capture permission for "تسجيل فريم", fully separate from CaptureActivity/BotService. */
+/** Invisible activity that asks for the screen-capture permission for "تسجيل فريم". */
 
 import android.app.Activity
 import android.content.Intent

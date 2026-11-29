@@ -1,6 +1,6 @@
 package com.omega.autoplay
 
-/** The small, dedicated floating button for "تسجيل فريم" — fully independent from Overlay.kt (the bot's button). */
+/** The small floating button for "تسجيل فريم". */
 
 import android.content.Context
 import android.graphics.Canvas

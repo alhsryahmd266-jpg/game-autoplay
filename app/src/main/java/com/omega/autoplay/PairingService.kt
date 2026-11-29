@@ -57,7 +57,7 @@ class PairingService : Service() {
         Util.ensureChannel(this)
         val b = Notification.Builder(this, Util.CHANNEL)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("AutoPlay: تفعيل الشل")
+            .setContentTitle("تسجيل فريم: تفعيل الشل")
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setOngoing(withInput)

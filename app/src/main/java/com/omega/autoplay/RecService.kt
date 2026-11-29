@@ -1,8 +1,8 @@
 package com.omega.autoplay
 
 /**
- * خدمة "تسجيل فريم" — fully independent of BotService. Owns its own MediaProjection/ScreenCapture
- * and its own small floating button (RecOverlay). Never starts, stops, or shares state with the bot.
+ * خدمة "تسجيل فريم": owns its MediaProjection/ScreenCapture and its small floating button (RecOverlay).
+ * It only captures frames; it never touches or controls any other app.
  */
 
 import android.app.Notification
@@ -110,7 +110,7 @@ class RecService : Service() {
                 main.post { shutdown() }
             }
         }, main)
-        capture = ScreenCapture(this, mp, Handler(capThread.looper), 640)
+        capture = ScreenCapture(this, mp, Handler(capThread.looper), Prefs.recLongSide)
         overlay = RecOverlay(this, { toggleRecording() }, { startConvert() }).also {
             it.show()
             it.setCount(RecorderPaths.count(this))

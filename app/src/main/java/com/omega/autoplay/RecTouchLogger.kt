@@ -1,11 +1,10 @@
 package com.omega.autoplay
 
 /**
- * Best-effort raw touch logger for "تسجيل فريم", built on the SAME embedded ADB connection the app
- * already uses for bot input (GbAdbManager) — read-only use, no changes to that file or to ShellServer.
+ * Best-effort raw touch logger for "تسجيل فريم", built on the embedded ADB connection (GbAdbManager).
  * Runs `getevent` as the shell user to read the touchscreen's raw events directly, independent of any
- * on-screen "show taps" indicator. Entirely optional: if the device/connection doesn't allow it, the
- * caller just gets null/false back and frame recording continues normally without a touch log.
+ * on-screen "show taps" indicator. Read-only and entirely optional: if the device/connection doesn't allow it,
+ * the caller just gets null/false back and frame recording continues normally without a touch log.
  */
 
 import android.content.Context
